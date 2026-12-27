@@ -60,7 +60,7 @@ MPV_AUDIO_DEVICE=alsa/plughw:0,0
 | `main.py` | адреса API, запуск и остановка |
 | `config.py` | настройки из переменных окружения |
 | `models.py`, `errors.py` | формат данных и коды ошибок |
-| `directory.py`, `cities.py` | поиск в Radio Browser, названия городов на других языках |
+| `directory.py`, `cities.py` | поиск в Radio Browser, поиск города по названию на любом языке страницы |
 | `database.py`, `favorites.py`, `settings.py` | SQLite: таблицы, избранное, громкость устройства |
 | `icons.py` | загрузка и кэш обложек |
 | `player.py` | запуск `mpv` и управление им |
@@ -75,11 +75,15 @@ MPV_AUDIO_DEVICE=alsa/plughw:0,0
 | `view.js`, `station.js` | отрисовка плеера и списков, тексты о станции |
 | `monogram.js` | буквы и цвет квадрата для станции без картинки |
 | `language-menu.js`, `toast.js` | выбор языка, короткие сообщения |
-| `about.js` | окно «О проекте» и ссылка на поддержку автора |
 | `i18n.js`, `translations.js`, `countries.js` | переводы и названия стран |
+| `places.js`, `text.js` | названия регионов и городов, сравнение разных написаний |
 | `api.js`, `storage.js`, `dom.js` | запросы к серверу, память браузера, мелкие помощники |
 
-Адрес страницы Buy Me a Coffee задаётся в `about.js`, в строке `SUPPORT_URL`. Пока он пустой, ссылок на поддержку на странице нет.
+Ссылка на Buy Me a Coffee находится внизу `app/static/index.html`.
+
+### Названия мест
+
+Названия регионов взяты из [Unicode CLDR](https://cldr.unicode.org/), городов — из [GeoNames](https://www.geonames.org/) (лицензия [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Свои названия и дополнительные города задаются в `app/static/places/overrides.json`. Остальные файлы в этой папке создают `tools/build-places.mjs` и `tools/build-cities.mjs`, инструкции — в начале каждого файла. Для них нужен Node.js, самому приложению он не нужен.
 
 Стили лежат в `app/static/app.css`. Описание API после запуска: `http://localhost:8080/docs`.
 
@@ -89,6 +93,6 @@ MPV_AUDIO_DEVICE=alsa/plughw:0,0
 
 ## Лицензия
 
-Radio Pi распространяется по [лицензии MIT](LICENSE). У шрифтов и флагов свои лицензии, они перечислены в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Radio Pi распространяется по [лицензии MIT](LICENSE). У шрифтов, флагов и названий мест свои лицензии, они перечислены в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Radio Pi — независимый проект. Он не связан с Raspberry Pi Ltd и не одобрен этой компанией. Raspberry Pi — товарный знак Raspberry Pi Ltd.

@@ -25,7 +25,7 @@ A small self-hosted web app for internet radio. Find a station by name, city or 
 
 - Search in the Radio Browser directory by station, city, region or country
 - Favorites and device volume stored on the server and shared by all your devices
-- Interface in 20 European languages
+- Interface in 20 European languages, with the names of countries, regions and large cities translated too
 - Pages for phones and desktops, with no build step and no external scripts or fonts
 
 ## Run it on a computer
@@ -74,6 +74,10 @@ Stations come from [Radio Browser](https://www.radio-browser.info/), a free comm
 
 Station pictures are downloaded when needed and cached in the `radio-data` volume. A station without a picture gets a square with its initials.
 
+## Names of places
+
+Region names come from [Unicode CLDR](https://cldr.unicode.org/), and city names from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). To change a name or add a city, edit `app/static/places/overrides.json`. The scripts in `tools/` rebuild the rest of the data, and each one starts with instructions. They need [Node.js](https://nodejs.org/). The app itself does not.
+
 ## Code
 
 The server is Python with FastAPI, in `app/`. The page is plain JavaScript and CSS, in `app/static/`. API documentation is at <http://localhost:8080/docs> while the app runs.
@@ -84,6 +88,6 @@ If you like Radio Pi, you can [buy me a coffee](https://buymeacoffee.com/radchuk
 
 ## License
 
-Radio Pi is available under the [MIT License](LICENSE). The bundled fonts and flags have their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Radio Pi is available under the [MIT License](LICENSE). The bundled fonts, flags and place names have their own licenses, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 Radio Pi is an independent project. It is not affiliated with or endorsed by Raspberry Pi Ltd. Raspberry Pi is a trademark of Raspberry Pi Ltd.
