@@ -1,6 +1,7 @@
 """The web app: routes only. The work is done in the modules next to this one."""
 
 from contextlib import asynccontextmanager
+from threading import Thread
 from typing import Annotated
 
 from fastapi import FastAPI, Query, Request, Response
@@ -27,6 +28,8 @@ pi_player = PiPlayer()
 async def lifespan(_: FastAPI):
     database.initialize()
     icons.prune()
+    # In the background: a slow directory must not delay the start.
+    Thread(target=favorites.add_places, daemon=True).start()
     pi_player.set_volume(settings.load_volume())
     yield
     pi_player.stop()

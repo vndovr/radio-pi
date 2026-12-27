@@ -267,14 +267,16 @@ h1 span {
   outline: none;
 }
 
-/* The player: picture, text, then favorites at the top right and play buttons at the bottom right. */
+/* The player. Every line has a fixed height, so no station can move the others. */
 .player {
   display: grid;
-  grid-template: "art text text side" auto "art status volume side" 1fr / auto 1fr auto auto;
-  padding: 31px var(--edge);
-}
-.now {
-  display: contents;
+  grid-template:
+    "art name side" 40px
+    "art place place" 24px
+    "art genres genres" 23px
+    "art status status" 27px
+    "art controls controls" 50px / calc(var(--art) + var(--gap)) minmax(0, 1fr) auto;
+  padding: 26px var(--edge) 22px;
 }
 .art {
   --size: var(--icon);
@@ -329,74 +331,68 @@ h1 span {
   --tone: #e6dfe8;
   --tone-ink: #695074;
 }
-.now .art {
+.player .art {
   --size: var(--art);
   grid-area: art;
-  margin-right: var(--gap);
+  margin-top: 3px;
   border-radius: 12px;
   box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.16);
 }
-.now-text {
-  grid-area: text;
-  min-width: 0;
-  margin: -4px 16px 0 0;
-}
-.now-text strong {
-  display: -webkit-box;
-  overflow: hidden;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  margin-bottom: 3px;
+.now-name {
+  grid-area: name;
+  margin-right: 16px;
   font-size: 27px;
   font-weight: 500;
-  line-height: 1.2;
+  line-height: 36px;
   letter-spacing: -0.02em;
-  overflow-wrap: anywhere;
 }
-.details {
+/* Without a station the lines below are empty, so the invitation may use them. */
+.empty .now-name {
+  align-self: start;
+  white-space: normal;
+}
+/* One line. view.js shows the full text on hover when it does not fit. */
+.clip {
   display: block;
   overflow: hidden;
-  color: var(--muted);
-  font-size: 14px;
-  line-height: 1.5;
+  min-width: 0;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.details:empty,
+.details {
+  height: 22px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 22px;
+}
 .quality:empty {
   display: none;
 }
-.place {
+.now-place {
+  grid-area: place;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 3px 10px;
+  gap: 10px;
 }
-.place > span:first-child {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
+.now-genres {
+  grid-area: genres;
 }
 .quality {
+  flex: none;
   padding: 0 9px;
   border-radius: 11px;
   background: var(--fill);
   color: #756b5c;
   font-size: 13px;
-  line-height: 21px;
+  line-height: 22px;
 }
 .status {
   grid-area: status;
   display: flex;
   align-items: center;
-  align-self: end;
   gap: 9px;
-  min-height: 18px;
-  margin-right: 16px;
-  padding-top: 6px;
   color: var(--muted);
   font-size: 14px;
-  line-height: 1.3;
+  line-height: 24px;
 }
 [data-phase="playing"] .status,
 [data-phase="error"] .status {
@@ -497,10 +493,11 @@ h1 span {
 .favorites-toggle {
   grid-area: side;
   align-self: start;
+  justify-self: end;
   width: 96px;
-  height: 42px;
+  height: 38px;
   border: 1px solid var(--hairline);
-  border-radius: 21px;
+  border-radius: 19px;
 }
 .favorites-toggle svg {
   width: 22px;
@@ -518,8 +515,7 @@ h1 span {
   height: 14px;
   margin-left: 4px;
 }
-.favorites-toggle[aria-expanded="true"],
-.volume [aria-expanded="true"] {
+.favorites-toggle[aria-expanded="true"] {
   color: var(--ink);
   border-color: var(--accent-soft);
 }
@@ -527,12 +523,19 @@ h1 span {
   transform: rotate(180deg);
 }
 
-.outputs {
-  grid-area: side;
+.controls {
+  grid-area: controls;
   display: flex;
-  align-self: end;
+  align-items: center;
+  gap: 24px;
+}
+/* As wide as the favorites button above, so both edges line up. */
+.outputs {
+  display: flex;
+  flex: none;
   justify-content: space-between;
-  margin-top: 58px;
+  width: 96px;
+  margin-left: auto;
 }
 .outputs button {
   width: 46px;
@@ -597,20 +600,14 @@ h1 span {
   }
 }
 
-/* The slider opens in a small panel, so nothing on the page moves. */
 .volume {
-  position: relative;
-  grid-area: volume;
-  align-self: end;
-  margin-right: 8px;
+  display: flex;
+  flex: 0 1 260px;
+  align-items: center;
+  min-width: 0;
 }
-.volume .round-button {
-  width: 46px;
-  height: 46px;
-}
-.volume .round-button svg {
-  width: 23px;
-  height: 23px;
+#volume-button {
+  margin-left: -10px; /* The icon, not its round area, lines up with the text. */
 }
 .v-off,
 [data-level="off"] .v-low,
@@ -621,69 +618,55 @@ h1 span {
 [data-level="off"] .v-off {
   display: block;
 }
-.volume-panel {
-  position: absolute;
-  z-index: 1;
-  top: calc(100% + 8px);
-  left: 50%;
-  width: 220px;
-  padding: 0 20px;
-  border: 1px solid var(--line);
-  border-radius: 23px;
-  background: #fffefb;
-  box-shadow: 0 10px 28px #1f2a3c12;
-  transform: translateX(-50%);
-}
-.volume-panel input {
-  display: block;
-  width: 100%;
+#volume-slider {
+  flex: 1;
+  min-width: 0;
   height: 44px;
-  margin: 0;
+  margin: 0 0 0 6px;
   border-radius: 22px;
   background: none;
   appearance: none;
   cursor: pointer;
+  touch-action: none; /* The finger moves the slider, not the page. */
 }
-.volume-panel input::-webkit-slider-runnable-track {
+#volume-slider::-webkit-slider-runnable-track {
   height: 2px;
   border-radius: 1px;
   background: linear-gradient(90deg, var(--accent) var(--level), var(--line) var(--level));
 }
-.volume-panel input::-webkit-slider-thumb {
-  width: 18px;
-  height: 18px;
-  margin-top: -8px;
+#volume-slider::-webkit-slider-thumb {
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
   border: 1.25px solid var(--accent);
   border-radius: 50%;
   background: #fffefb;
   appearance: none;
 }
-.volume-panel input::-moz-range-track {
+#volume-slider::-moz-range-track {
   height: 2px;
   border-radius: 1px;
   background: var(--line);
 }
-.volume-panel input::-moz-range-progress {
+#volume-slider::-moz-range-progress {
   height: 2px;
   border-radius: 1px;
   background: var(--accent);
 }
-.volume-panel input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+#volume-slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
   border: 1.25px solid var(--accent);
   border-radius: 50%;
   background: #fffefb;
 }
 
-.favorites {
-  grid-column: 1 / -1;
-  margin: 31px 0 -17px;
-  padding-top: 14px;
-  border-top: 1px solid var(--row-line);
+.list {
+  padding: 0 var(--edge);
 }
 .list-title {
-  margin: 6px 0 4px;
+  margin: 4px 0 2px;
   color: var(--muted);
   font-size: 11.5px;
   font-weight: 500;
@@ -698,21 +681,21 @@ h1 span {
   font-size: 14px;
   line-height: 1.4;
   text-align: left;
-  overflow-wrap: anywhere;
 }
 
-/* The line above makes search a section of its own. */
+/* Stays at the top while the list under it scrolls. */
 .search {
-  padding-top: 27px;
-  background: linear-gradient(var(--row-line) 0 0) var(--edge) 0 / calc(100% - 2 * var(--edge)) 1px no-repeat;
-}
-.search form {
-  position: relative;
+  position: sticky;
+  z-index: 1;
+  top: 0;
   margin: 0 var(--edge);
+  padding: 18px 0 14px;
+  border-top: 1px solid var(--row-line);
+  background: var(--sheet);
 }
-.search form svg {
+.search svg {
   position: absolute;
-  top: 15px;
+  top: 33px;
   left: 18px;
   width: 20px;
   height: 20px;
@@ -723,7 +706,7 @@ h1 span {
   display: block;
   width: 100%;
   height: 50px;
-  padding: 0 16px 0 61px;
+  padding: 0 16px 0 calc(var(--icon) + var(--row-gap));
   border: 1px solid var(--line);
   border-radius: 25px;
   background: none;
@@ -751,12 +734,9 @@ h1 span {
   outline: none;
   box-shadow: 0 0 0 3px rgba(156, 28, 72, 0.08);
 }
-.search .stations:not(:empty) {
-  margin: 14px var(--edge) 0;
-}
 .hint {
   margin: 0;
-  padding: 14px 0 0 calc(var(--edge) + 61px);
+  padding: 6px 0 14px calc(var(--icon) + var(--row-gap));
   color: var(--muted);
   font-size: 14px;
   line-height: 1.45;
@@ -805,13 +785,6 @@ h1 span {
 .station-play > span {
   min-width: 0;
 }
-.station strong,
-.station small {
-  display: block;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .station strong {
   font-size: 17px;
   font-weight: 500;
@@ -857,87 +830,26 @@ h1 span {
   color: var(--saved);
 }
 
-/* Quiet links at the very bottom. */
 .footer {
   display: flex;
-  align-items: center;
   justify-content: center;
-  gap: 4px;
-  margin: 18px var(--edge) -14px;
+  margin: 14px var(--edge) -16px;
+  border-top: 1px solid var(--row-line);
   color: var(--muted);
   font-size: 13px;
 }
-.footer-link {
+.footer a {
   display: flex;
   align-items: center;
   gap: 6px;
-  min-height: 44px;
+  min-height: 48px;
   padding: 0 8px;
   color: inherit;
   text-decoration: none;
 }
-.footer-link svg {
+.footer svg {
   width: 17px;
   height: 17px;
-}
-
-/* The content fills the panel, so a click beside it closes the panel. */
-.about {
-  width: min(400px, calc(100% - 32px));
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-  background: var(--sheet);
-  color: var(--ink);
-  box-shadow: 0 20px 50px -10px rgba(60, 45, 20, 0.25);
-}
-.about::backdrop {
-  background: rgba(50, 40, 28, 0.28);
-}
-.about > div {
-  position: relative;
-  padding: 28px;
-}
-.about .icon-button {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-}
-.about h2 {
-  margin: 0 44px 14px 0;
-  font: 400 26px / 1.2 "Source Serif", Georgia, serif;
-}
-.about p {
-  margin: 0 0 10px;
-  color: var(--muted);
-  font-size: 15px;
-  line-height: 1.55;
-}
-.about p a {
-  color: var(--ink);
-  text-decoration-color: var(--accent);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 4px;
-  white-space: nowrap;
-}
-.about-support {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--row-line);
-}
-.support-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  height: 46px;
-  margin-top: 16px;
-  border: 1px solid var(--accent);
-  border-radius: 23px;
-  color: var(--accent);
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
 }
 
 .toast {
@@ -973,7 +885,7 @@ h1 span {
   .language-button:hover,
   .favorites-toggle:not([aria-expanded="true"]):hover,
   .heart-button:hover,
-  .round-button:not([aria-disabled="true"], [aria-expanded="true"], [data-output="pi"]):hover {
+  .round-button:not([aria-disabled="true"], [data-output="pi"]):hover {
     background: var(--hover);
   }
   .language-button:hover,
@@ -984,12 +896,8 @@ h1 span {
   .heart-button:hover {
     color: var(--saved);
   }
-  .footer-link:hover {
+  .footer a:hover {
     color: var(--accent);
-  }
-  .about .icon-button:hover,
-  .support-button:hover {
-    background: var(--hover);
   }
   .station-play:hover strong,
   .add-current:hover {
@@ -1004,14 +912,11 @@ h1 span {
   :root {
     --page: var(--sheet);
     --edge: 16px;
-    --art: 60px;
+    --art: 78px;
     --logo: 46px;
-    --gap: 16px;
+    --gap: 14px;
     --icon: 48px;
     --row-gap: 14px;
-  }
-  .station::before {
-    inset-inline: -8px;
   }
   .shell {
     margin: 0 0 88px;
@@ -1021,6 +926,9 @@ h1 span {
   }
   .station {
     padding: 10px 0 11px;
+  }
+  .station::before {
+    inset-inline: -8px;
   }
   .station strong {
     font-size: 16px;
@@ -1033,79 +941,73 @@ h1 span {
     height: 34px;
   }
   .player {
-    grid-template: "art text side" auto "volume status outputs" auto / calc(var(--art) + var(--gap)) 1fr auto;
-    padding-block: 18px 22px;
+    grid-template:
+      "art name side" 37px
+      "art place place" 23px
+      "art genres genres" 23px
+      "art status status" 26px
+      "controls controls controls" 58px / calc(var(--art) + var(--gap)) minmax(0, 1fr) auto;
+    padding-block: 16px 12px;
   }
-  .now .art {
+  .player .art {
     border-radius: 13px;
   }
-  .now-text {
+  .now-name {
     margin-right: 10px;
-  }
-  .now-text strong {
     font-size: 22px;
-  }
-  .place {
-    white-space: normal;
-    overflow-wrap: anywhere;
+    line-height: 30px;
   }
   .favorites-toggle {
-    justify-self: end;
     width: 64px;
+    height: 34px;
   }
+  /* A long message takes a second line, for which there is always room above the buttons. */
   .status {
-    align-self: center;
-    margin: 14px 12px 0 0;
-    padding-top: 0;
+    align-self: start;
+    padding-top: 3px;
+    line-height: 17px;
+  }
+  .status span {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    white-space: normal;
+  }
+  .controls {
+    align-items: end;
   }
   .volume {
-    width: var(--art);
-    margin: 14px 0 0;
+    flex: 1;
   }
-  .volume .round-button {
-    margin: 0 auto;
+  .search {
+    padding-block: 14px 12px;
   }
-  .volume-panel {
-    left: 0;
-    transform: none;
-  }
-  .outputs {
-    grid-area: outputs;
-    gap: 8px;
-    margin-top: 14px;
+  .search svg {
+    top: 29px;
   }
 }
 
-/* No room for the language name: the globe is enough. The status needs every pixel. */
+/* No room for the language name: the globe is enough. */
 @media (max-width: 380px) {
   #language-name {
     display: none;
   }
-  :root {
-    --gap: 12px;
+  .now-name {
+    font-size: 20px;
   }
   .status {
-    gap: 6px;
-    margin-right: 4px;
     font-size: 13px;
-  }
-  .outputs {
-    gap: 0;
   }
 }
 
+/* A thin scrollbar in the colors of the page. */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 36, 51, 0.2) transparent;
+}
 @media (min-width: 561px) {
   html {
     scrollbar-gutter: stable;
-  }
-  /* The backdrop of the About panel does not cover the space kept for the scrollbar. */
-  html:has(.about[open]) {
-    background: #c0bab1; /* --page under the backdrop. */
-  }
-  html:has(.about[open]) body {
-    display: flow-root;
-    min-height: 100vh;
-    background: var(--page);
   }
 }
 

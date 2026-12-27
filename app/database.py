@@ -31,7 +31,9 @@ def initialize() -> None:
                 stream_url TEXT NOT NULL,
                 homepage TEXT NOT NULL DEFAULT '',
                 state TEXT NOT NULL DEFAULT '',
+                region TEXT NOT NULL DEFAULT '',
                 country TEXT NOT NULL DEFAULT '',
+                country_code TEXT NOT NULL DEFAULT '',
                 tags TEXT NOT NULL DEFAULT '',
                 favicon TEXT NOT NULL DEFAULT '',
                 codec TEXT NOT NULL DEFAULT '',
@@ -40,9 +42,10 @@ def initialize() -> None:
             )
             """
         )
-        # Databases made by the first version have no "state" column.
+        # Databases made by older versions lack some columns.
         existing = {row["name"] for row in connection.execute("PRAGMA table_info(stations)")}
-        if "state" not in existing:
-            connection.execute("ALTER TABLE stations ADD COLUMN state TEXT NOT NULL DEFAULT ''")
+        for column in ("state", "region", "country_code"):
+            if column not in existing:
+                connection.execute(f"ALTER TABLE stations ADD COLUMN {column} TEXT NOT NULL DEFAULT ''")
 
         connection.execute("CREATE TABLE IF NOT EXISTS settings (key TEXT PRIMARY KEY, value TEXT NOT NULL)")

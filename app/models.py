@@ -13,7 +13,9 @@ class Station(BaseModel):
     stream_url: str
     homepage: str = ""
     state: str = ""
+    region: str = ""  # An ISO 3166-2 code, such as "PL-14".
     country: str = ""
+    country_code: str = ""
     tags: str = ""
     favicon: str = ""
     codec: str = ""

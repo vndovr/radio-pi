@@ -141,6 +141,15 @@ export function keepPreview(station) {
   rememberOutput();
 }
 
+// The favorites may know more about the remembered station, such as its region.
+export function updateCurrent(stations) {
+  const known = stations.find((station) => station.id === current?.id);
+  if (!known) return;
+  current = known;
+  rememberStation();
+  changed();
+}
+
 // Remembers where to play when there is no station yet.
 export function chooseOutput(target) {
   output = target;

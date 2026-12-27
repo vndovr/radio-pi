@@ -1,0 +1,31 @@
+{
+  "countries": {
+    "en": { "AE": "UAE" },
+    "ru": { "ZA": "ЮАР", "GB": "Великобритания" },
+    "de": { "AE": "VAE" },
+    "es": { "GB": "Reino Unido", "AE": "EAU" },
+    "fr": { "US": "États-Unis", "GB": "Royaume-Uni", "AE": "Émirats" },
+    "it": { "AE": "Emirati Arabi" },
+    "pl": { "ZA": "RPA", "GB": "Wielka Brytania", "AE": "ZEA" },
+    "pt": { "AE": "EAU" },
+    "tr": { "GB": "Birleşik Krallık", "AE": "BAE" },
+    "uk": { "ZA": "ПАР", "AE": "ОАЕ" },
+    "nl": { "AE": "VAE" },
+    "ro": { "US": "SUA", "GB": "Marea Britanie", "AE": "EAU" },
+    "el": { "GB": "Ηνωμένο Βασίλειο", "AE": "ΗΑΕ" },
+    "hu": { "ZA": "Dél-Afrika", "AE": "Emírségek" },
+    "cs": { "ZA": "JAR", "GB": "Velká Británie", "AE": "SAE" },
+    "bg": { "GB": "Великобритания", "AE": "ОАЕ" },
+    "sr": { "ZA": "ЈАР", "GB": "Велика Британија", "AE": "УАЕ" },
+    "da": { "AE": "Emiraterne" },
+    "fi": { "GB": "Iso-Britannia" }
+  },
+  "places": {},
+  "cities": [
+    {
+      "country": "ES",
+      "terms": ["Ibiza"],
+      "names": { "en": "Ibiza", "ru": "Ибица", "uk": "Ібіца", "el": "Ίμπιζα", "bg": "Ибиса", "sr": "Ибица" }
+    }
+  ]
+}

@@ -13,6 +13,7 @@ import { renderVolume } from "./volume.js";
 const HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.1 4.1 0 0 1 12 7.4a4.1 4.1 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20Z"/></svg>';
 
 const favoritesPanel = $("#favorites");
+const resultsPanel = $("#results");
 const favoritesToggle = $("#favorites-toggle");
 const addCurrent = $("#add-current");
 const outputButtons = document.querySelectorAll("[data-output]");
@@ -67,6 +68,7 @@ export function renderPlayer() {
   const { current } = player;
   const [statusKind, statusKey] = statusOf();
   $("#player").dataset.phase = player.phase;
+  $("#player").classList.toggle("empty", !current);
   $("#status-line").dataset.status = statusKind;
   setText($("#status"), t(statusKey));
   setText($("#now-name"), current ? nameOf(current) : t("chooseStation"));
@@ -120,20 +122,21 @@ function pressOutput(target) {
 export function setFavoritesOpen(open) {
   favoritesPanel.hidden = !open;
   favoritesToggle.setAttribute("aria-expanded", String(open));
+  resultsPanel.hidden = open && isSearching; // One list at a time.
   if (reopenFavorites !== null) reopenFavorites = open;
 }
 
-// Results take the place of the favorites, so the same station is not on the screen twice.
-// Opened by hand during a search, the favorites stay open.
-function foldFavorites() {
-  if (isSearching && reopenFavorites === null) {
-    const wasOpen = !favoritesPanel.hidden;
+// New results take the place of the favorites. The button brings either list back.
+export function showResults() {
+  if (isSearching) {
+    const reopen = reopenFavorites ?? !favoritesPanel.hidden;
     setFavoritesOpen(false);
-    reopenFavorites = wasOpen;
-  } else if (!isSearching && reopenFavorites !== null) {
+    reopenFavorites = reopen;
+  } else if (reopenFavorites !== null) {
     setFavoritesOpen(reopenFavorites);
     reopenFavorites = null;
   }
+  renderResults();
 }
 
 /* ---------- Station lists ---------- */
@@ -148,7 +151,6 @@ export function renderFavorites() {
 }
 
 export function renderResults() {
-  foldFavorites();
   $("#results-list").replaceChildren(...results.map((station) => makeRow(station, true)));
   renderPlayer();
 }
@@ -182,8 +184,10 @@ function makeStationButton(station, isResult) {
   showImage(flag, flagUrl(station));
 
   const name = document.createElement("strong");
+  name.className = "clip";
   name.textContent = nameOf(station);
   const place = document.createElement("small");
+  place.className = "clip";
   place.append(flag, placeOf(station));
   const title = document.createElement("span");
   title.className = "station-title";
@@ -264,6 +268,12 @@ function playResult(station) {
 }
 
 /* ---------- Events ---------- */
+
+// Shows the full text of a cut line.
+document.addEventListener("mouseover", ({ target }) => {
+  const line = target.closest(".clip");
+  if (line) line.title = line.scrollWidth > line.clientWidth ? line.textContent : "";
+});
 
 hideWhenBroken($("#now-art img"));
 hideWhenBroken($("#now-flag"));

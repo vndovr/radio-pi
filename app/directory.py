@@ -14,7 +14,7 @@ from .config import USER_AGENT
 from .errors import DirectoryError
 from .models import Station
 
-SEARCH_URL = "https://all.api.radio-browser.info/json/stations/search"
+API_URL = "https://all.api.radio-browser.info/json/stations"
 MAX_RESULTS = 30
 
 logger = logging.getLogger(__name__)
@@ -26,13 +26,13 @@ def search(query: str, country_code: str | None = None) -> list[Station]:
     The directory cannot search all fields in one request, so each field gets its own.
     One failed request is not fatal: the others still give results.
     """
-    terms = (query, *cities.names_for(query))
-    # The directory matches country names case-sensitively, so a code is safer.
-    country = ("countrycode", country_code.upper()) if country_code else ("country", query)
+    # A city also gets a search by its local names in its own country.
+    places = [(term, city.country_code) for city in cities.find(query) for term in city.terms]
     lookups_by_field = [
-        [("name", term) for term in terms],
-        [("state", term) for term in terms],
-        [country],
+        [{"name": query}, *({"name": term, "countrycode": code} for term, code in places)],
+        [{"state": query}, *({"state": term, "countrycode": code} for term, code in places)],
+        # The directory matches country names case-sensitively, so a code is safer.
+        [{"countrycode": country_code.upper()} if country_code else {"country": query}],
     ]
 
     with (
@@ -40,7 +40,7 @@ def search(query: str, country_code: str | None = None) -> list[Station]:
         ThreadPoolExecutor(max_workers=sum(map(len, lookups_by_field))) as pool,
     ):
         futures_by_field = [
-            [pool.submit(_look_up, client, parameter, value) for parameter, value in lookups]
+            [pool.submit(_look_up, client, fields) for fields in lookups]
             for lookups in lookups_by_field
         ]
         found_by_field = [[future.result() for future in futures] for futures in futures_by_field]
@@ -50,25 +50,42 @@ def search(query: str, country_code: str | None = None) -> list[Station]:
     return _mix([[station for found in field for station in found or []] for field in found_by_field])
 
 
-def _look_up(client: httpx.Client, parameter: str, value: str) -> list[Station] | None:
-    """Run one directory request. Returns None when it fails."""
+def find_places(station_ids: list[str]) -> dict[str, tuple[str, str]]:
+    """Return the region and country code of each known station. Empty when the directory is down."""
+    if not station_ids:
+        return {}
     try:
-        response = client.get(
-            SEARCH_URL,
-            params={
-                parameter: value,
-                "hidebroken": "true",
-                "order": "clickcount",
-                "reverse": "true",
-                "limit": MAX_RESULTS,
-            },
-        )
-        response.raise_for_status()
-        rows = response.json()
-        if not isinstance(rows, list):
-            raise ValueError("the response is not a list")
+        with httpx.Client(headers={"User-Agent": USER_AGENT}, timeout=8) as client:
+            rows = _request(client, "byuuid", {"uuids": ",".join(station_ids)})
     except (httpx.HTTPError, ValueError) as error:
-        logger.warning("Radio Browser lookup by %s failed: %r", parameter, error)
+        logger.warning("Radio Browser lookup of places failed: %r", error)
+        return {}
+    return {
+        row["stationuuid"]: (row.get("iso_3166_2") or "", (row.get("countrycode") or "").upper())
+        for row in rows
+        if row.get("stationuuid")
+    }
+
+
+def _request(client: httpx.Client, path: str, params: dict[str, str | int]) -> list[dict[str, Any]]:
+    response = client.get(f"{API_URL}/{path}", params=params)
+    response.raise_for_status()
+    rows = response.json()
+    if not isinstance(rows, list):
+        raise ValueError("the response is not a list")
+    return rows
+
+
+def _look_up(client: httpx.Client, fields: dict[str, str]) -> list[Station] | None:
+    """Run one directory search. Returns None when it fails."""
+    try:
+        rows = _request(
+            client,
+            "search",
+            {**fields, "hidebroken": "true", "order": "clickcount", "reverse": "true", "limit": MAX_RESULTS},
+        )
+    except (httpx.HTTPError, ValueError) as error:
+        logger.warning("Radio Browser lookup by %s failed: %r", ", ".join(fields), error)
         return None
     return [station for row in rows if (station := _to_station(row))]
 
@@ -85,7 +102,9 @@ def _to_station(row: dict[str, Any]) -> Station | None:
             stream_url=stream_url,
             homepage=row.get("homepage") or "",
             state=row.get("state") or "",
+            region=row.get("iso_3166_2") or "",
             country=row.get("country") or "",
+            country_code=(row.get("countrycode") or "").upper(),
             tags=row.get("tags") or "",
             favicon=row.get("favicon") or "",
             codec=row.get("codec") or "",

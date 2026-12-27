@@ -44,93 +44,68 @@
       </header>
 
       <section class="player" id="player" data-i18n-label="player">
-        <div class="now">
-          <span class="art" id="now-art" aria-hidden="true"><img alt="" hidden /></span>
-          <div class="now-text">
-            <strong id="now-name"></strong>
-            <div class="details place">
-              <span><img class="flag" id="now-flag" alt="" hidden /><span id="now-place"></span></span>
-              <span class="quality" id="now-quality"></span>
-            </div>
-            <span class="details" id="now-genres"></span>
-          </div>
-          <div class="status" id="status-line">
-            <svg class="s-playing" viewBox="0 0 18 16" aria-hidden="true"><path d="M1.5 6v4" /><path d="M4.5 4v8" /><path d="M7.5 1.5v13" /><path d="M10.5 4.5v7" /><path d="M13.5 3v10" /><path d="M16.5 6v4" /></svg>
-            <svg class="s-loading" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6" /></svg>
-            <svg class="s-stopped" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" /></svg>
-            <svg class="s-error" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 5v3.5M8 11h.01" /></svg>
-            <span id="status" role="status"></span>
-          </div>
-          <button class="icon-button favorites-toggle" id="favorites-toggle" type="button" aria-expanded="false" aria-controls="favorites" data-i18n-label="favorites">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h6M4 17.5h6" /><path d="M16.5 19s-4-2.4-4-5.2a2.1 2.1 0 0 1 4-1 2.1 2.1 0 0 1 4 1c0 2.8-4 5.2-4 5.2Z" /></svg>
-            <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12l-6 6Z" /></svg>
-          </button>
+        <span class="art" id="now-art" aria-hidden="true"><img alt="" hidden /></span>
+        <strong class="now-name clip" id="now-name"></strong>
+        <div class="details now-place">
+          <span class="clip"><img class="flag" id="now-flag" alt="" hidden /><span id="now-place"></span></span>
+          <span class="quality" id="now-quality"></span>
         </div>
-
-        <div class="volume" id="volume" hidden>
-          <button class="round-button" id="volume-button" type="button" aria-expanded="false" aria-controls="volume-panel">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5Z" /><path class="v-low" d="M15.5 9.5a3.6 3.6 0 0 1 0 5" /><path class="v-high" d="M18.2 7a7.2 7.2 0 0 1 0 10" /><path class="v-off" d="m16 10 4 4M20 10l-4 4" /></svg>
-          </button>
-          <div class="volume-panel" id="volume-panel" hidden>
+        <span class="details now-genres clip" id="now-genres"></span>
+        <div class="status" id="status-line">
+          <svg class="s-playing" viewBox="0 0 18 16" aria-hidden="true"><path d="M1.5 6v4" /><path d="M4.5 4v8" /><path d="M7.5 1.5v13" /><path d="M10.5 4.5v7" /><path d="M13.5 3v10" /><path d="M16.5 6v4" /></svg>
+          <svg class="s-loading" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 1-6 6" /></svg>
+          <svg class="s-stopped" viewBox="0 0 16 16" aria-hidden="true"><rect x="3.5" y="3.5" width="9" height="9" rx="1.5" /></svg>
+          <svg class="s-error" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" /><path d="M8 5v3.5M8 11h.01" /></svg>
+          <span class="clip" id="status" role="status"></span>
+        </div>
+        <button class="icon-button favorites-toggle" id="favorites-toggle" type="button" aria-expanded="false" aria-controls="favorites" data-i18n-label="favorites">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6.5h16M4 12h6M4 17.5h6" /><path d="M16.5 19s-4-2.4-4-5.2a2.1 2.1 0 0 1 4-1 2.1 2.1 0 0 1 4 1c0 2.8-4 5.2-4 5.2Z" /></svg>
+          <svg class="chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 10h12l-6 6Z" /></svg>
+        </button>
+        <div class="controls">
+          <div class="volume" id="volume" hidden>
+            <button class="round-button" id="volume-button" type="button">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5v5H7l5 4.2V5.3L7 9.5Z" /><path class="v-low" d="M15.5 9.5a3.6 3.6 0 0 1 0 5" /><path class="v-high" d="M18.2 7a7.2 7.2 0 0 1 0 10" /><path class="v-off" d="m16 10 4 4M20 10l-4 4" /></svg>
+            </button>
             <input id="volume-slider" type="range" min="0" max="100" />
           </div>
-        </div>
-
-        <div class="outputs" role="group" data-i18n-label="output">
-          <button class="round-button" type="button" data-output="browser">
-            <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" /></svg>
-            <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg>
-          </button>
-          <button class="round-button" type="button" data-output="pi">
-            <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg>
-            <svg class="i-speaker" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5" /><circle cx="12" cy="14.5" r="3.2" /><path d="M12 7.2h.01" /></svg>
-          </button>
-        </div>
-
-        <div class="favorites" id="favorites" hidden>
-          <h2 class="list-title" data-i18n="favorites"></h2>
-          <button class="add-current" id="add-current" type="button" hidden></button>
-          <ul class="stations" id="favorites-list"></ul>
-          <p class="hint" id="favorites-empty" data-i18n="favoritesEmpty" hidden></p>
+          <div class="outputs" role="group" data-i18n-label="output">
+            <button class="round-button" type="button" data-output="browser">
+              <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5Z" /></svg>
+              <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg>
+            </button>
+            <button class="round-button" type="button" data-output="pi">
+              <svg class="i-stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="6.5" width="11" height="11" rx="1.5" /></svg>
+              <svg class="i-speaker" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="3" width="12" height="18" rx="2.5" /><circle cx="12" cy="14.5" r="3.2" /><path d="M12 7.2h.01" /></svg>
+            </button>
+          </div>
         </div>
       </section>
 
-      <section class="search">
-        <form id="search-form" role="search">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
-          <input id="search-input" type="search" maxlength="100" autocomplete="off" enterkeyhint="search" data-i18n-placeholder="searchPlaceholder" data-i18n-label="searchPlaceholder" />
-        </form>
+      <form class="search" id="search-form" role="search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+        <input id="search-input" type="search" maxlength="100" autocomplete="off" enterkeyhint="search" data-i18n-placeholder="searchPlaceholder" data-i18n-label="searchPlaceholder" />
+      </form>
+
+      <section class="list" id="favorites" data-i18n-label="favorites" hidden>
+        <h2 class="list-title" data-i18n="favorites"></h2>
+        <button class="add-current clip" id="add-current" type="button" hidden></button>
+        <ul class="stations" id="favorites-list"></ul>
+        <p class="hint" id="favorites-empty" data-i18n="favoritesEmpty" hidden></p>
+      </section>
+      <section class="list" id="results">
         <p class="hint" id="search-status" role="status" hidden></p>
         <ul class="stations" id="results-list"></ul>
       </section>
 
       <footer class="footer">
-        <button class="footer-link" id="about-button" type="button" aria-haspopup="dialog" data-i18n="about"></button>
-        <span data-support aria-hidden="true" hidden>·</span>
-        <a class="footer-link" target="_blank" rel="noopener" data-support data-support-link hidden>
+        <a href="https://buymeacoffee.com/radchuk" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h12v5.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4ZM17 11h1.2a2.4 2.4 0 0 1 0 4.8H17M9 3.5c-.8 1 .8 2 0 3M13 3.5c-.8 1 .8 2 0 3" /></svg>
           <span data-i18n="support"></span>
         </a>
       </footer>
     </main>
 
-    <dialog class="about" id="about" aria-labelledby="about-title">
-      <div>
-        <button class="icon-button" id="about-close" type="button" data-i18n-label="close">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
-        </button>
-        <h2 id="about-title">Radio Pi</h2>
-        <p data-i18n="aboutText"></p>
-        <p><span data-i18n="aboutDirectory"></span> <a href="https://www.radio-browser.info/" target="_blank" rel="noopener">Radio Browser</a></p>
-        <div class="about-support" data-support hidden>
-          <p data-i18n="supportText"></p>
-          <a class="support-button" target="_blank" rel="noopener" data-support-link>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9.5h12v5.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4ZM17 11h1.2a2.4 2.4 0 0 1 0 4.8H17M9 3.5c-.8 1 .8 2 0 3M13 3.5c-.8 1 .8 2 0 3" /></svg>
-            Buy Me a Coffee
-          </a>
-        </div>
-      </div>
-    </dialog>
     <div class="toast" id="toast" role="status" hidden><span></span><button type="button" data-i18n="undo"></button></div>
     <audio id="audio" preload="none"></audio>
     <script src="/static/js/main.js" type="module"></script>

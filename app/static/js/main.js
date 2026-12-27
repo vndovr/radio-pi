@@ -1,14 +1,14 @@
 // Starts the page and connects its parts: a change in the data redraws the view.
 
-import "./about.js";
 import { errorText } from "./api.js";
 import { favorites, loadFavorites, onFavoritesChange } from "./favorites.js";
 import { language, t } from "./i18n.js";
 import { onLanguageChange, renderLanguageMenu } from "./language-menu.js";
-import { current, onPlayerChange, pollPi } from "./player.js";
+import { loadPlaceNames, loadPlaces } from "./places.js";
+import { current, onPlayerChange, pollPi, updateCurrent } from "./player.js";
 import { onResultsChange, renderSearchStatus } from "./search.js";
 import { hideToast, showToast } from "./toast.js";
-import { renderFavorites, renderPlayer, renderResults, setFavoritesOpen } from "./view.js";
+import { renderFavorites, renderPlayer, renderResults, setFavoritesOpen, showResults } from "./view.js";
 
 const POLL_INTERVAL = 5000;
 
@@ -33,13 +33,17 @@ function renderAll() {
 
 onPlayerChange(renderPlayer);
 onFavoritesChange(renderFavorites);
-onResultsChange(renderResults);
-onLanguageChange(renderAll);
+onResultsChange(showResults);
+onLanguageChange(() => loadPlaceNames().catch(console.warn).finally(renderAll));
+await loadPlaces().catch(console.warn); // Without them, places keep the names from the directory.
 renderAll();
 
 loadFavorites()
   // Someone without a station yet starts from the favorites.
-  .then(() => { if (!current && favorites.length) setFavoritesOpen(true); })
+  .then(() => {
+    updateCurrent(favorites);
+    if (!current && favorites.length) setFavoritesOpen(true);
+  })
   .catch((error) => showToast(errorText(error)));
 
 // The device can also be controlled from other pages, so ask it regularly.

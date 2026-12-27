@@ -1,5 +1,6 @@
 """Favorite stations, stored in SQLite."""
 
+from . import directory
 from .database import connect
 from .models import Station
 
@@ -23,6 +24,18 @@ def save(station: Station) -> None:
         connection.execute(
             f"INSERT INTO stations ({names}) VALUES ({values}) ON CONFLICT(id) DO UPDATE SET {updates}",
             station.model_dump(),
+        )
+
+
+def add_places() -> None:
+    """Look up the region and country code of stations saved by older versions."""
+    with connect() as connection:
+        rows = connection.execute("SELECT id FROM stations WHERE region = '' AND country_code = ''").fetchall()
+    places = directory.find_places([row["id"] for row in rows])
+    with connect() as connection:
+        connection.executemany(
+            "UPDATE stations SET region = ?, country_code = ? WHERE id = ?",
+            [(region, country_code, station_id) for station_id, (region, country_code) in places.items()],
         )
 
 

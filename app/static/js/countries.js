@@ -1,6 +1,8 @@
-// Country names: from what people type or the directory sends to a code, and back.
+// Country names: from what people type to a code, and back.
 
 import { language } from "./i18n.js";
+import { ownCountryNames } from "./places.js";
+import { simplify } from "./text.js";
 import { translations } from "./translations.js";
 
 // Names people may type that the browser's own list does not have.
@@ -20,42 +22,43 @@ const COUNTRY_ALIASES = {
   "united kingdom of great britain and northern ireland": "GB", uae: "AE", "оаэ": "AE", "эмираты": "AE",
 };
 
-const codes = buildCodes();
+let codes; // Built at the first search: it takes a moment.
 
 export function countryCode(name) {
+  codes ??= buildCodes();
   return codes.get(normalize(name));
 }
 
 export function countryName(code) {
-  return new Intl.DisplayNames([language], { type: "region" }).of(code);
+  return ownCountryNames[language]?.[code] ?? new Intl.DisplayNames([language], { type: "region", style: "short" }).of(code);
 }
 
 function normalize(name) {
-  // Accents are dropped, so "Espana" and "España" are the same.
-  return name.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
-    .replaceAll("ß", "ss").replaceAll("ł", "l").replaceAll("ı", "i").replace(/\s+/g, " ")
-    // The directory writes "The United Kingdom…", "The Netherlands" and so on.
-    .replace(/^the /, "");
+  // As in "The Netherlands".
+  return simplify(name).replace(/^the /, "");
 }
 
-// Maps country names in every page language to two-letter codes.
+// Maps country names in every language of the page to two-letter codes.
 function buildCodes() {
   const map = new Map(Object.entries(COUNTRY_ALIASES).map(([name, code]) => [normalize(name), code]));
-  try {
-    const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
-    const regions = letters.flatMap((first) => letters.map((second) => first + second))
-      // Old codes, such as SU, turn into a current one and would give a wrong match.
-      .filter((code) => new Intl.Locale(`und-${code}`).region === code);
-    // Serbian is written in both alphabets.
-    for (const locale of [...Object.keys(translations), "sr-Latn"]) {
-      for (const style of ["long", "short"]) {
-        const names = new Intl.DisplayNames([locale], { type: "region", style, fallback: "none" });
-        for (const code of regions) {
-          const name = names.of(code);
-          if (name && !map.has(normalize(name))) map.set(normalize(name), code);
-        }
+  const letters = [..."ABCDEFGHIJKLMNOPQRSTUVWXYZ"];
+  const regions = letters.flatMap((first) => letters.map((second) => first + second))
+    // Old codes, such as SU, turn into a current one and would give a wrong match.
+    .filter((code) => new Intl.Locale(`und-${code}`).region === code);
+  // Serbian is written in both alphabets.
+  for (const locale of [...Object.keys(translations), "sr-Latn"]) {
+    for (const style of ["long", "short"]) {
+      const names = new Intl.DisplayNames([locale], { type: "region", style, fallback: "none" });
+      for (const code of regions) {
+        const name = names.of(code);
+        if (name && !map.has(normalize(name))) map.set(normalize(name), code);
       }
     }
-  } catch { /* An old browser: only the aliases above work. */ }
+  }
+  for (const names of Object.values(ownCountryNames)) {
+    for (const [code, name] of Object.entries(names)) {
+      if (!map.has(normalize(name))) map.set(normalize(name), code);
+    }
+  }
   return map;
 }
