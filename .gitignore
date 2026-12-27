@@ -1,0 +1,22 @@
+# Local settings
+.env
+.idea/
+.vscode/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+
+# The database and downloaded station pictures
+/data/
+*.db
+*.db-*
+*.sqlite*
+
+# Local backups
+_backup*/
+
+# System files
+.DS_Store
+Thumbs.db

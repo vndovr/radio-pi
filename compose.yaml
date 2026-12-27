@@ -1,0 +1,15 @@
+services:
+  radio-pi:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8080:8000"
+    environment:
+      RADIO_DB_PATH: /data/radio.db
+      MPV_AUDIO_DEVICE: "${MPV_AUDIO_DEVICE:-auto}"
+      PI_AUDIO_ENABLED: "${PI_AUDIO_ENABLED:-false}"
+    volumes:
+      - radio-data:/data
+
+volumes:
+  radio-data:

@@ -1,0 +1,8 @@
+services:
+  radio-pi:
+    devices:
+      - "/dev/snd:/dev/snd"
+    group_add:
+      - "${AUDIO_GID:-29}"
+    environment:
+      PI_AUDIO_ENABLED: "true"

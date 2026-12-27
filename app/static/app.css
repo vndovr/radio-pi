@@ -1,0 +1,1117 @@
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/static/fonts/manrope-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+D, U+20, U+A0, U+100-113, U+116-12B, U+12E-130, U+134-137, U+139-13E, U+141-148, U+14A-14D, U+150-151,
+    U+154-17E, U+192, U+1A0-1A1, U+1AF-1B0, U+218-21B, U+259, U+2C7, U+2DD, U+1E80-1E85, U+1E9E, U+1EF2-1EF9,
+    U+2020, U+20A3, U+20A9-20AB, U+20AE, U+20B1, U+20B4, U+20B9-20BA, U+20BD, U+20BF;
+}
+
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/static/fonts/manrope-cyrillic.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+400-45F, U+490-491, U+2116;
+}
+
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/static/fonts/manrope-latin.woff2") format("woff2");
+  unicode-range:
+    U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E,
+    U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: Manrope;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url("/static/fonts/manrope-greek.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+374-375, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE;
+}
+
+/* Monograms use the letters of the Radio Pi name. */
+@font-face {
+  font-family: "Source Serif";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/source-serif-latin-ext.woff2") format("woff2");
+  unicode-range:
+    U+D, U+20, U+A0, U+100-113, U+116-12B, U+12E-130, U+134-137, U+139-13E, U+141-148, U+14A-14D, U+150-151,
+    U+154-17E, U+192, U+1A0-1A1, U+1AF-1B0, U+218-21B, U+259, U+2C7, U+2DD, U+1E80-1E85, U+1E9E, U+1EF2-1EF9,
+    U+2020, U+20A3, U+20A9-20AB, U+20AE, U+20B1, U+20B4, U+20B9-20BA, U+20BD, U+20BF;
+}
+
+@font-face {
+  font-family: "Source Serif";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/source-serif-cyrillic.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+400-45F, U+490-491, U+2116;
+}
+
+@font-face {
+  font-family: "Source Serif";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/source-serif-latin.woff2") format("woff2");
+  unicode-range:
+    U+D, U+20-7E, U+A0-FF, U+131, U+152-153, U+2C6, U+2DA, U+2DC, U+2013-2014, U+2018-201A, U+201C-201E,
+    U+2022, U+2026, U+2039-203A, U+2044, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215;
+}
+
+@font-face {
+  font-family: "Source Serif";
+  font-weight: 400;
+  font-display: swap;
+  src: url("/static/fonts/source-serif-greek.woff2") format("woff2");
+  unicode-range: U+D, U+20, U+A0, U+374-375, U+37E, U+384-38A, U+38C, U+38E-3A1, U+3A3-3CE;
+}
+
+:root {
+  color-scheme: light;
+  --page: #f7f3eb;
+  --sheet: #fbfaf6;
+  --ink: #1f2433;
+  --muted: #666c76;
+  --fill: #f1ede5;
+  --line: #dfdad0;
+  --row-line: #e9e6dd;
+  --accent: #9c1c48;
+  --accent-soft: rgba(156, 28, 72, 0.5);
+  --saved: #a23f62; /* Hearts are calmer than Play. */
+  --hairline: rgba(0, 0, 0, 0.09);
+  --hover: rgba(0, 0, 0, 0.04);
+  --edge: 28px;
+  --art: 104px;
+  --logo: 62px;
+  --gap: 24px;
+  --row-gap: 18px;
+  --icon: 54px; /* Pictures in the lists. */
+  font-family:
+    Manrope,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  color: var(--ink);
+  background: var(--page);
+}
+
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body {
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+strong {
+  font-weight: 400;
+}
+
+.shell {
+  position: relative;
+  z-index: 0;
+  max-width: 640px;
+  margin: 32px auto 88px;
+  padding: 30px 0 28px;
+  border-radius: 24px;
+  background: var(--sheet);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.04),
+    0 10px 30px -6px rgba(60, 45, 20, 0.12);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  padding: 0 var(--edge);
+}
+h1 {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+h1::before {
+  width: var(--logo);
+  /* "Radio Pi" and the station name below start on one line. */
+  margin-right: calc(var(--art) + var(--gap) - var(--logo));
+  aspect-ratio: 92 / 66;
+  background: url("/static/logo.svg") center / contain no-repeat;
+  transform: translateY(-6%); /* The leaves make the mark look low next to the letters. */
+  content: "";
+}
+h1::after {
+  width: 136px;
+  height: 44px;
+  background: url("/static/wordmark.svg") left center / contain no-repeat;
+  content: "";
+}
+h1 span {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+
+.language {
+  position: relative;
+}
+/* Buttons used rarely are plain or thinly outlined. Only Play, or the output that plays, has the accent ring. */
+.language-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 40px;
+  margin-right: -12px;
+  padding: 0 12px;
+  border-radius: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+.language-button svg {
+  width: 16px;
+  height: 16px;
+}
+.language-button[aria-expanded="true"] {
+  color: var(--ink);
+}
+/* Two columns fit a phone without scrolling. A lower window, such as a phone on its side, scrolls the list. */
+.language-list {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  right: 0;
+  display: grid;
+  grid-template: repeat(10, 44px) / 1fr 1fr;
+  grid-auto-flow: column;
+  gap: 0 4px;
+  width: 288px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fffefb;
+  box-shadow: 0 10px 28px #1f2a3c12;
+  list-style: none;
+}
+.language-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 14px;
+  cursor: pointer;
+}
+.language-list li[aria-selected="true"] {
+  color: var(--ink);
+  font-weight: 500;
+}
+.language-list li[aria-selected="true"]::after {
+  width: 5px;
+  height: 9px;
+  margin: -3px 3px 0 0;
+  border: solid var(--accent);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+  content: "";
+}
+.language-list li:focus {
+  background: var(--fill);
+  outline: none;
+}
+
+/* The player: picture, text, then favorites at the top right and play buttons at the bottom right. */
+.player {
+  display: grid;
+  grid-template: "art text text side" auto "art status volume side" 1fr / auto 1fr auto auto;
+  padding: 31px var(--edge);
+}
+.now {
+  display: contents;
+}
+.art {
+  --size: var(--icon);
+  display: grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 11px;
+  background: var(--fill);
+}
+.art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* A station without a picture shows its letters. */
+.art:has(img[hidden]) {
+  background: var(--tone, var(--fill));
+}
+.art:has(img[hidden])::before {
+  color: var(--tone-ink);
+  font: 400 calc(var(--size) * 0.42) / 1 "Source Serif", Georgia, serif;
+  content: attr(data-monogram);
+}
+.art[data-monogram=""]:has(img[hidden]) {
+  background: var(--fill) url("/static/radio-placeholder.svg") center / 64% no-repeat;
+}
+.art[data-tone="0"] {
+  --tone: #f0dfe1;
+  --tone-ink: #87405a;
+}
+.art[data-tone="1"] {
+  --tone: #ece3d2;
+  --tone-ink: #75603a;
+}
+.art[data-tone="2"] {
+  --tone: #dfe5da;
+  --tone-ink: #51684e;
+}
+.art[data-tone="3"] {
+  --tone: #dfe1e6;
+  --tone-ink: #4a5163;
+}
+.art[data-tone="4"] {
+  --tone: #f0dfd4;
+  --tone-ink: #8a543d;
+}
+.art[data-tone="5"] {
+  --tone: #e6dfe8;
+  --tone-ink: #695074;
+}
+.now .art {
+  --size: var(--art);
+  grid-area: art;
+  margin-right: var(--gap);
+  border-radius: 12px;
+  box-shadow: 0 8px 18px -4px rgba(0, 0, 0, 0.16);
+}
+.now-text {
+  grid-area: text;
+  min-width: 0;
+  margin: -4px 16px 0 0;
+}
+.now-text strong {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  margin-bottom: 3px;
+  font-size: 27px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+.details {
+  display: block;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.5;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.details:empty,
+.quality:empty {
+  display: none;
+}
+.place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px 10px;
+}
+.place > span:first-child {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.quality {
+  padding: 0 9px;
+  border-radius: 11px;
+  background: var(--fill);
+  color: #756b5c;
+  font-size: 13px;
+  line-height: 21px;
+}
+.status {
+  grid-area: status;
+  display: flex;
+  align-items: center;
+  align-self: end;
+  gap: 9px;
+  min-height: 18px;
+  margin-right: 16px;
+  padding-top: 6px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.3;
+}
+[data-phase="playing"] .status,
+[data-phase="error"] .status {
+  color: var(--ink);
+}
+
+/* One small icon for each status. Only the sound bars and the connecting ring move. */
+.status svg {
+  display: none;
+  width: 16px;
+  height: 16px;
+  stroke-width: 1.5;
+}
+.status[data-status="playing"] .s-playing,
+.status[data-status="loading"] .s-loading,
+.status[data-status="stopped"] .s-stopped,
+.status[data-status="error"] .s-error {
+  display: block;
+}
+.status[data-status="playing"] svg,
+.status[data-status="loading"] svg,
+.status[data-status="error"] svg {
+  color: var(--accent);
+}
+.status .s-playing {
+  width: 18px;
+}
+.s-loading {
+  animation: turn 1.1s linear infinite;
+}
+.s-playing path {
+  transform-origin: center;
+  animation: sound 1.1s ease-in-out infinite alternate;
+}
+.s-playing path:nth-child(2) {
+  animation-duration: 0.8s;
+  animation-delay: -0.5s;
+}
+.s-playing path:nth-child(3) {
+  animation-duration: 1.3s;
+  animation-delay: -0.9s;
+}
+.s-playing path:nth-child(4) {
+  animation-duration: 0.9s;
+  animation-delay: -0.3s;
+}
+.s-playing path:nth-child(5) {
+  animation-duration: 1.2s;
+  animation-delay: -0.6s;
+}
+.s-playing path:nth-child(6) {
+  animation-duration: 0.7s;
+  animation-delay: -0.2s;
+}
+@keyframes turn {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes sound {
+  to {
+    transform: scaleY(0.5);
+  }
+}
+
+.flag {
+  display: inline-block;
+  width: 17px;
+  height: 11.33px;
+  margin-right: 7px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 0.5px #1f2a3c33;
+  vertical-align: -1px;
+}
+
+.icon-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.icon-button svg {
+  width: 20px;
+  height: 20px;
+}
+.language-button::after,
+.icon-button::after,
+.round-button::after {
+  position: absolute;
+  inset: -3px;
+  content: "";
+}
+.favorites-toggle {
+  grid-area: side;
+  align-self: start;
+  width: 96px;
+  height: 42px;
+  border: 1px solid var(--hairline);
+  border-radius: 21px;
+}
+.favorites-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+.chevron path {
+  fill: currentColor;
+}
+.chevron {
+  transition: transform 0.15s;
+}
+.icon-button .chevron,
+.language-button .chevron {
+  width: 14px;
+  height: 14px;
+  margin-left: 4px;
+}
+.favorites-toggle[aria-expanded="true"],
+.volume [aria-expanded="true"] {
+  color: var(--ink);
+  border-color: var(--accent-soft);
+}
+[aria-expanded="true"] .chevron {
+  transform: rotate(180deg);
+}
+
+.outputs {
+  grid-area: side;
+  display: flex;
+  align-self: end;
+  justify-content: space-between;
+  margin-top: 58px;
+}
+.outputs button {
+  width: 46px;
+  height: 46px;
+}
+.outputs .i-play {
+  width: 23px;
+  height: 23px;
+}
+.outputs .i-speaker {
+  width: 23px;
+  height: 23px;
+  transform: translateX(16.65px); /* Its right edge lines up with the favorites button above. */
+}
+.round-button {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  color: var(--muted);
+}
+.round-button svg {
+  width: 20px;
+  height: 20px;
+}
+.outputs [data-output="browser"] {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.outputs:has([data-output="pi"].active) [data-output="browser"] {
+  color: var(--ink);
+  border-color: var(--hairline);
+}
+.round-button.active {
+  color: var(--accent);
+}
+.outputs .active {
+  border-color: var(--accent);
+}
+.outputs [aria-disabled="true"] {
+  color: #b9b6ae;
+  cursor: not-allowed;
+}
+.round-button .i-stop,
+.round-button.active .i-play,
+.round-button.active .i-speaker {
+  display: none;
+}
+.round-button.active .i-stop {
+  display: block;
+}
+[data-phase="loading"] .round-button.active .i-stop {
+  animation: pulse 1s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  to {
+    opacity: 0.35;
+  }
+}
+
+/* The slider opens in a small panel, so nothing on the page moves. */
+.volume {
+  position: relative;
+  grid-area: volume;
+  align-self: end;
+  margin-right: 8px;
+}
+.volume .round-button {
+  width: 46px;
+  height: 46px;
+}
+.volume .round-button svg {
+  width: 23px;
+  height: 23px;
+}
+.v-off,
+[data-level="off"] .v-low,
+[data-level="off"] .v-high,
+[data-level="low"] .v-high {
+  display: none;
+}
+[data-level="off"] .v-off {
+  display: block;
+}
+.volume-panel {
+  position: absolute;
+  z-index: 1;
+  top: calc(100% + 8px);
+  left: 50%;
+  width: 220px;
+  padding: 0 20px;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  background: #fffefb;
+  box-shadow: 0 10px 28px #1f2a3c12;
+  transform: translateX(-50%);
+}
+.volume-panel input {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: 0;
+  border-radius: 22px;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.volume-panel input::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 1px;
+  background: linear-gradient(90deg, var(--accent) var(--level), var(--line) var(--level));
+}
+.volume-panel input::-webkit-slider-thumb {
+  width: 18px;
+  height: 18px;
+  margin-top: -8px;
+  border: 1.25px solid var(--accent);
+  border-radius: 50%;
+  background: #fffefb;
+  appearance: none;
+}
+.volume-panel input::-moz-range-track {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--line);
+}
+.volume-panel input::-moz-range-progress {
+  height: 2px;
+  border-radius: 1px;
+  background: var(--accent);
+}
+.volume-panel input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 1.25px solid var(--accent);
+  border-radius: 50%;
+  background: #fffefb;
+}
+
+.favorites {
+  grid-column: 1 / -1;
+  margin: 31px 0 -17px;
+  padding-top: 14px;
+  border-top: 1px solid var(--row-line);
+}
+.list-title {
+  margin: 6px 0 4px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.add-current {
+  width: 100%;
+  min-height: 44px;
+  padding: 4px 0 14px calc(var(--icon) + var(--row-gap));
+  font-size: 14px;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+/* The line above makes search a section of its own. */
+.search {
+  padding-top: 27px;
+  background: linear-gradient(var(--row-line) 0 0) var(--edge) 0 / calc(100% - 2 * var(--edge)) 1px no-repeat;
+}
+.search form {
+  position: relative;
+  margin: 0 var(--edge);
+}
+.search form svg {
+  position: absolute;
+  top: 15px;
+  left: 18px;
+  width: 20px;
+  height: 20px;
+  color: var(--muted);
+  pointer-events: none;
+}
+.search input {
+  display: block;
+  width: 100%;
+  height: 50px;
+  padding: 0 16px 0 61px;
+  border: 1px solid var(--line);
+  border-radius: 25px;
+  background: none;
+  font-size: 16px;
+  text-overflow: ellipsis;
+  appearance: none;
+}
+.search input::placeholder {
+  color: var(--muted);
+  opacity: 1;
+}
+.search input::-webkit-search-cancel-button {
+  width: 20px;
+  height: 20px;
+  background:
+    linear-gradient(45deg, transparent 47%, var(--muted) 47% 53%, transparent 53%) center / 13px 13px
+      no-repeat,
+    linear-gradient(-45deg, transparent 47%, var(--muted) 47% 53%, transparent 53%) center / 13px 13px
+      no-repeat;
+  appearance: none;
+  cursor: pointer;
+}
+.search input:focus {
+  border-color: var(--accent-soft);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(156, 28, 72, 0.08);
+}
+.search .stations:not(:empty) {
+  margin: 14px var(--edge) 0;
+}
+.hint {
+  margin: 0;
+  padding: 14px 0 0 calc(var(--edge) + 61px);
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.stations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.station {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 13px 0 14px;
+}
+.station + .station,
+.add-current:not([hidden]) + .stations .station:first-child {
+  border-top: 1px solid var(--row-line);
+}
+/* The tint is a little wider than the row, so the picture does not touch its edge. */
+.station::before {
+  position: absolute;
+  z-index: -1;
+  inset: 4px -10px;
+  border-radius: 16px;
+  content: "";
+  transition: background 0.2s;
+}
+.station.playing::before {
+  background: rgba(0, 0, 0, 0.028);
+}
+.station-play {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  gap: var(--row-gap);
+  min-width: 0;
+  text-align: left;
+}
+.station-play:focus-visible,
+.add-current:focus-visible {
+  outline-offset: 4px;
+}
+.station-play > span {
+  min-width: 0;
+}
+.station strong,
+.station small {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.station strong {
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.station small {
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.45;
+}
+.station.selected strong {
+  font-weight: 600;
+}
+.station-title {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.station .s-playing {
+  display: none;
+  width: 16px;
+  height: 14px;
+  stroke-width: 1.5;
+  color: var(--accent);
+}
+.station.playing .s-playing {
+  display: block;
+}
+.heart-button {
+  margin-right: -10px;
+  color: #8f8a82;
+}
+.heart-button svg {
+  width: 21px;
+  height: 21px;
+  fill: transparent;
+  transition:
+    fill 0.2s,
+    color 0.2s;
+}
+.heart-button[aria-pressed="true"] svg {
+  fill: currentColor;
+  color: var(--saved);
+}
+
+/* Quiet links at the very bottom. */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  margin: 18px var(--edge) -14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.footer-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 8px;
+  color: inherit;
+  text-decoration: none;
+}
+.footer-link svg {
+  width: 17px;
+  height: 17px;
+}
+
+/* The content fills the panel, so a click beside it closes the panel. */
+.about {
+  width: min(400px, calc(100% - 32px));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 20px 50px -10px rgba(60, 45, 20, 0.25);
+}
+.about::backdrop {
+  background: rgba(50, 40, 28, 0.28);
+}
+.about > div {
+  position: relative;
+  padding: 28px;
+}
+.about .icon-button {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+}
+.about h2 {
+  margin: 0 44px 14px 0;
+  font: 400 26px / 1.2 "Source Serif", Georgia, serif;
+}
+.about p {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.about p a {
+  color: var(--ink);
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+}
+.about-support {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--row-line);
+}
+.support-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  height: 46px;
+  margin-top: 16px;
+  border: 1px solid var(--accent);
+  border-radius: 23px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.toast {
+  position: fixed;
+  right: 16px;
+  bottom: 20px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: fit-content;
+  max-width: 480px;
+  min-height: 46px;
+  margin: 0 auto;
+  padding: 5px 20px;
+  border: 1px solid var(--line);
+  border-radius: 23px;
+  background: #fffefb;
+  box-shadow: 0 10px 28px #1f2a3c12;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.toast button {
+  min-height: 34px;
+  font-weight: 600;
+}
+
+@media (hover: hover) {
+  .language-list li:hover {
+    background: var(--fill);
+  }
+  .language-button:hover,
+  .favorites-toggle:not([aria-expanded="true"]):hover,
+  .heart-button:hover,
+  .round-button:not([aria-disabled="true"], [aria-expanded="true"], [data-output="pi"]):hover {
+    background: var(--hover);
+  }
+  .language-button:hover,
+  .favorites-toggle:hover,
+  .round-button:not([aria-disabled="true"], .active):hover {
+    color: var(--ink);
+  }
+  .heart-button:hover {
+    color: var(--saved);
+  }
+  .footer-link:hover {
+    color: var(--accent);
+  }
+  .about .icon-button:hover,
+  .support-button:hover {
+    background: var(--hover);
+  }
+  .station-play:hover strong,
+  .add-current:hover {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+}
+
+@media (max-width: 560px) {
+  :root {
+    --page: var(--sheet);
+    --edge: 16px;
+    --art: 60px;
+    --logo: 46px;
+    --gap: 16px;
+    --icon: 48px;
+    --row-gap: 14px;
+  }
+  .station::before {
+    inset-inline: -8px;
+  }
+  .shell {
+    margin: 0 0 88px;
+    padding: 12px 0 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .station {
+    padding: 10px 0 11px;
+  }
+  .station strong {
+    font-size: 16px;
+  }
+  .topbar {
+    height: 44px;
+  }
+  h1::after {
+    width: 107px;
+    height: 34px;
+  }
+  .player {
+    grid-template: "art text side" auto "volume status outputs" auto / calc(var(--art) + var(--gap)) 1fr auto;
+    padding-block: 18px 22px;
+  }
+  .now .art {
+    border-radius: 13px;
+  }
+  .now-text {
+    margin-right: 10px;
+  }
+  .now-text strong {
+    font-size: 22px;
+  }
+  .place {
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+  .favorites-toggle {
+    justify-self: end;
+    width: 64px;
+  }
+  .status {
+    align-self: center;
+    margin: 14px 12px 0 0;
+    padding-top: 0;
+  }
+  .volume {
+    width: var(--art);
+    margin: 14px 0 0;
+  }
+  .volume .round-button {
+    margin: 0 auto;
+  }
+  .volume-panel {
+    left: 0;
+    transform: none;
+  }
+  .outputs {
+    grid-area: outputs;
+    gap: 8px;
+    margin-top: 14px;
+  }
+}
+
+/* No room for the language name: the globe is enough. The status needs every pixel. */
+@media (max-width: 380px) {
+  #language-name {
+    display: none;
+  }
+  :root {
+    --gap: 12px;
+  }
+  .status {
+    gap: 6px;
+    margin-right: 4px;
+    font-size: 13px;
+  }
+  .outputs {
+    gap: 0;
+  }
+}
+
+@media (min-width: 561px) {
+  html {
+    scrollbar-gutter: stable;
+  }
+  /* The backdrop of the About panel does not cover the space kept for the scrollbar. */
+  html:has(.about[open]) {
+    background: #c0bab1; /* --page under the backdrop. */
+  }
+  html:has(.about[open]) body {
+    display: flow-root;
+    min-height: 100vh;
+    background: var(--page);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

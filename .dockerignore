@@ -1,0 +1,9 @@
+.git
+.idea
+.venv
+_backup*
+**/__pycache__
+**/*.py[cod]
+**/*.db
+**/*.sqlite*
+.env
