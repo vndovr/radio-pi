@@ -1,0 +1,9 @@
+# Runs the tests: docker compose -f compose.test.yaml run --rm --build tests
+name: radio-pi-tests
+
+services:
+  tests:
+    build:
+      context: .
+      dockerfile: tests/Dockerfile
+    network_mode: none # The tests must not need the internet.

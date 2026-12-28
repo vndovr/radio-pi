@@ -82,6 +82,18 @@ Region names come from [Unicode CLDR](https://cldr.unicode.org/), and city names
 
 The server is Python with FastAPI, in `app/`. The page is plain JavaScript and CSS, in `app/static/`. API documentation is at <http://localhost:8080/docs> while the app runs.
 
+## Tests
+
+The tests run in their own Docker image, so nothing else has to be installed:
+
+```sh
+docker compose -f compose.test.yaml run --rm --build tests
+```
+
+They start the real server and open the page in Chromium. Radio Browser, the streams and mpv are replaced with stand-ins, so the tests need no internet and no sound, and they never touch your favorites. The first run takes longer, because it downloads the browser.
+
+To run only some of the tests, add a part of their name: `… tests -k volume`.
+
 ## Support
 
 If you like Radio Pi, you can [buy me a coffee](https://buymeacoffee.com/radchuk).

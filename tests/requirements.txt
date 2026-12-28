@@ -1,0 +1,4 @@
+# Only for the tests. The app installs ../requirements.txt.
+httpx2==2.18.2 # Used by the test client of FastAPI.
+playwright==1.66.1
+pytest==9.2.0
