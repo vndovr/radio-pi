@@ -44,10 +44,6 @@ def test_the_language_can_be_chosen_with_the_keyboard(radio):
     expect(radio.page.locator("#language-button")).to_be_focused()
 
 
-@pytest.mark.xfail(
-    strict=True,
-    reason="The search field covers four languages in the open list. Remove this mark when that is fixed.",
-)
 def test_nothing_covers_the_open_list(radio):
     radio.open()
     radio.page.locator("#language-button").click()

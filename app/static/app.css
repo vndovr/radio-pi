@@ -220,7 +220,7 @@ h1 span {
 /* Two columns fit a phone without scrolling. A lower window, such as a phone on its side, scrolls the list. */
 .language-list {
   position: absolute;
-  z-index: 1;
+  z-index: 2; /* Above the search field. */
   top: calc(100% + 8px);
   right: 0;
   display: grid;
